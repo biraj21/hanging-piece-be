@@ -2,6 +2,8 @@ module.exports = {
   apps: [
     {
       name: "hanging-piece-backend",
+      // The app loads .env, init.sql, and the SQLite database relative to cwd.
+      cwd: __dirname,
       script: "dist/index.js",
       instances: 1,
       exec_mode: "fork",
@@ -9,11 +11,8 @@ module.exports = {
       // Memory management
       max_memory_restart: "3G",
 
-      // Logging - files for persistence, PM2 monitor for real-time
+      // Use PM2's default log directory so logs survive checkout moves.
       merge_logs: true,
-      out_file: "./logs/out.log",
-      error_file: "./logs/error.log",
-      log_file: "./logs/combined.log",
       log_date_format: "YYYY-MM-DD HH:mm:ss Z",
       time: true, // Auto-prefix logs with timestamps
 
